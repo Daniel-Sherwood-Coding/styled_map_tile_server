@@ -19,7 +19,7 @@ sudo docker run -it --rm -v $(pwd):/data ghcr.io/systemed/tilemaker:master /data
 After `docker build -t local-tileserver .`, run:
 
 ```bash
-sudo docker run -p 8080:80 -v $(pwd)/data:/var/www/html local-tileserver
+sudo docker run -p 8080:80 -v $(pwd)/data/uk.mbtiles:/var/www/html/uk.mbtiles local-tileserver
 ```
 
 Open `http://localhost:8080/` for TileServer’s UI, or **`http://localhost:8080/styled-map.html`** for the same tiles with the bundled OSM Liberty style via [ol-mapbox-style](https://github.com/openlayers/ol-mapbox-style) and OpenLayers.
