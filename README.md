@@ -1,5 +1,5 @@
 # custom VectorTileServer style docker workflow
-docker file that follows below guide for creating custom styled vectorTileServers 
+docker file based on the below guide for creating custom styled vectorTileServers 
 
 https://oliverspies.blog/articles/web-maps-creating-self-hosted-and-self-styled-vector-maps-for-your-website
 
