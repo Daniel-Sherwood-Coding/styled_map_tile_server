@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OSM Liberty (OpenLayers)</title>
+  <link rel="stylesheet" href="/vendor/ol.css" />
+  <style>
+    html, body, #map { margin: 0; padding: 0; height: 100%; width: 100%; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <script src="/vendor/map-bundle.js"></script>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var layerName = params.get('layer') || 'uk';
+      var styleUrl = location.origin + '/osm_liberty.json';
+
+      Promise.all([
+        fetch('/osm_liberty.json').then(function (r) { return r.json(); }),
+        fetch('/' + encodeURIComponent(layerName) + '.json').then(function (r) {
+          if (!r.ok) throw new Error('TileJSON not found: /' + layerName + '.json');
+          return r.json();
+        })
+      ])
+        .then(function (results) {
+          var style = results[0];
+          var tilejson = results[1];
+          style.sources.openmaptiles.url = location.origin + '/' + layerName + '.json';
+          return olms.apply('map', style, { styleUrl: styleUrl }).then(function (map) {
+            if (tilejson.center && tilejson.center.length >= 3) {
+              var c = tilejson.center;
+              map.getView().setCenter(ol.proj.fromLonLat([c[0], c[1]]));
+              map.getView().setZoom(c[2]);
+            }
+            return map;
+          });
+        })
+        .catch(function (err) {
+          document.body.innerHTML =
+            '<p style="font-family:sans-serif;padding:1rem;">Could not load map: ' +
+            err.message +
+            '</p>';
+          console.error(err);
+        });
+    })();
+  </script>
+</body>
+</html>
