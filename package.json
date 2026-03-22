@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "esbuild": "^0.25.0",
+    "ol": "^10.6.1",
+    "ol-mapbox-style": "^13.4.0"
+  }
+}
