@@ -18,6 +18,6 @@ sudo docker run -it --rm -v $(pwd)/data:/data ghcr.io/systemed/tilemaker:master 
 
 ```bash
 sudo docker build -t local-tileserver .
-sudo docker run -p 8080:80 -v $(pwd)/data:/var/www/html/data local-tileserver
+sudo docker run -p 8080:80 -v $(pwd)/data/uk.mbtiles:/var/www/html/uk.mbtiles local-tileserver
 ```
 
