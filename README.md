@@ -11,7 +11,13 @@ mkdir ./data/
 copy a .mbtiles file that you want to serve. This can be converted from osm.pbf using TileMaker if needs be using 
 
 ```bash
-sudo docker run -it --rm -v $(pwd):/data ghcr.io/systemed/tilemaker:master /data/united-kingdom-260321.osm.pbf --output /data/uk.mbtiles
+sudo docker run -it --rm -v $(pwd)/data:/data ghcr.io/systemed/tilemaker:master /data/united-kingdom-260321.osm.pbf --output /data/uk.mbtiles
 ``` 
 
+# run
+
+```bash
+sudo docker build -t local-tileserver .
+sudo docker run -p 8080:80 -v $(pwd)/data:/var/www/html/data local-tileserver
+```
 
